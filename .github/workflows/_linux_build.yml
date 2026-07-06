@@ -51,8 +51,6 @@ jobs:
       image: 'pytorch/manylinux2_28-builder:xpu-main'
       volumes:
         - ${{ github.workspace }}:${{ github.workspace }}
-        - /home/jenkins/mengfeil/:/home/jenkins/mengfeil/
-        - /home/jenkins/mengfeil/tmp/26.1:/opt/
       env:
         PATH: /tmp/xpu-tool/myvenv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
         AGENT_TOOLSDIRECTORY: /tmp/xpu-tool
@@ -121,8 +119,6 @@ jobs:
           fi
           # gcc 13
           source /opt/rh/gcc-toolset-13/enable
-          # install 26.1
-          bash /home/jenkins/mengfeil/intel-deep-learning-essentials-2026.1.0.197_offline.sh -a -s --eula accept
           source ${{ github.workspace }}/torch-xpu-ops/.github/scripts/env.sh
           export ONEDNN_COMMIT='${{ inputs.onednn }}'
           ${{ github.workspace }}/torch-xpu-ops/.github/scripts/build.sh \
