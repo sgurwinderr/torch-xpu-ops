@@ -75,7 +75,7 @@ jobs:
           path: torch-xpu-ops
       - name: Build Pytorch
         run: |
-          export USE_XCCL=1
+          export USE_XCCL=0
           export IS_XPU_CI=1
           # only build pvc for CI
           if [ "${{ github.event_name }}" == "pull_request" ];then
