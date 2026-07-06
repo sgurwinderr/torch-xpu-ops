@@ -71,31 +71,6 @@ fi
 python -m pip install -r requirements.txt
 python -m pip install mkl-static==2026.0.0 mkl-include==2026.0.0
 export USE_STATIC_MKL=1
-if [ "${XPU_ONEAPI_PATH}" == "" ];then
-    export PYTORCH_EXTRA_INSTALL_REQUIREMENTS=" \
-        intel-cmplr-lib-rt==2026.0.0 | \
-        intel-cmplr-lib-ur==2026.0.0 | \
-        intel-cmplr-lic-rt==2026.0.0 | \
-        intel-sycl-rt==2026.0.0 | \
-        oneccl-devel==2022.0.0 | \
-        oneccl==2022.0.0 | \
-        impi-rt==2021.18.0 | \
-        onemkl-license==2026.0.0 | \
-        onemkl-sycl-blas==2026.0.0 | \
-        onemkl-sycl-dft==2026.0.0 | \
-        onemkl-sycl-lapack==2026.0.0 | \
-        onemkl-sycl-rng==2026.0.0 | \
-        onemkl-sycl-sparse==2026.0.0 | \
-        dpcpp-cpp-rt==2026.0.0 | \
-        intel-opencl-rt==2026.0.0 | \
-        mkl==2026.0.0 | \
-        intel-openmp==2026.0.0 | \
-        tbb==2023.0.0 | \
-        tcmlib==1.5.0 | \
-        umf==1.1.0 | \
-        intel-pti==0.17.0
-    "
-fi
 
 # Build
 sed -i "s/checkout --quiet \${TORCH_XPU_OPS_COMMIT}/log -n 1/g" caffe2/CMakeLists.txt
