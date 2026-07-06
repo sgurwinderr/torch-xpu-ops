@@ -192,7 +192,7 @@ jobs:
       - name: Cleanup workspace
         if: ${{ always() }}
         run: |
-          chmod 777 /__w /github ./ -R
+          chmod 777 ./ -R
 
   build-status-check:
     needs: [build]
