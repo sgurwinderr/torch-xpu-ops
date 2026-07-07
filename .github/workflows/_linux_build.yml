@@ -101,11 +101,6 @@ jobs:
           # gcc 13
           source /opt/rh/gcc-toolset-13/enable
           # install 26.1
-          rm -rf intel-deep-learning-essentials-2026.1.0.197_offline.sh
-          wget https://registrationcenter-download.intel.com/akdlm/IRC_NAS/185b3f71-836d-43fa-8afa-bd6bf08b3441/intel-deep-learning-essentials-2026.1.0.197_offline.sh
-          bash intel-deep-learning-essentials-2026.1.0.197_offline.sh -a -s --eula accept --action remove || true
-          bash intel-deep-learning-essentials-2026.1.0.197_offline.sh -a -s --eula accept --action install
-          ls /opt/intel/oneapi
           source ${{ github.workspace }}/torch-xpu-ops/.github/scripts/env.sh
           export ONEDNN_COMMIT='${{ inputs.onednn }}'
           ${{ github.workspace }}/torch-xpu-ops/.github/scripts/build.sh \
