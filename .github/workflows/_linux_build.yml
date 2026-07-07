@@ -110,6 +110,8 @@ jobs:
           fi
       - name: Build Torchvision and Torchaudio
         run: |
+          source ${{ github.workspace }}/torch-xpu-ops/.github/scripts/env.sh
+          source /opt/intel/oneapi/mkl/latest/env/vars.sh
           cd ./pytorch
           TORCHVISION_COMMIT_ID="$(cat .github/ci_commit_pins/vision.txt)"
           TORCHAUDIO_COMMIT_ID="$(cat .github/ci_commit_pins/audio.txt)"
@@ -133,6 +135,8 @@ jobs:
           cp dist/*.whl ${{ github.workspace }}
       - name: Build Triton
         run: |
+          source ${{ github.workspace }}/torch-xpu-ops/.github/scripts/env.sh
+          source /opt/intel/oneapi/mkl/latest/env/vars.sh
           cd ./pytorch
           rm -rf triton_xpu-*.whl
           if [ -z ${{ inputs.triton }} ] || [ "${{ inputs.triton }}" == "pinned" ];then
