@@ -123,8 +123,8 @@ jobs:
           # gcc 13
           source /opt/rh/gcc-toolset-13/enable
           # install 26.1
-          bash /home/jenkins/mengfeil/intel-deep-learning-essentials-2026.1.0.197_offline.sh -a -s --action remove || true
-          bash /home/jenkins/mengfeil/intel-deep-learning-essentials-2026.1.0.197_offline.sh -a -s --action install
+          bash /home/jenkins/mengfeil/intel-deep-learning-essentials-2026.1.0.197_offline.sh -a -s --eula accept --action remove || true
+          bash /home/jenkins/mengfeil/intel-deep-learning-essentials-2026.1.0.197_offline.sh -a -s --eula accept --action install
           source ${{ github.workspace }}/torch-xpu-ops/.github/scripts/env.sh
           export ONEDNN_COMMIT='${{ inputs.onednn }}'
           ${{ github.workspace }}/torch-xpu-ops/.github/scripts/build.sh \
