@@ -70,6 +70,7 @@ jobs:
           dnf config-manager --add-repo https://cli.github.com/packages/rpm/gh-cli.repo
           dnf install -y gh --repo gh-cli
           gh --version
+          dnf install gcc-c++ cmake -y
           # cleanup files
           rm -rf ${{ github.workspace }}/*.whl ${{ github.workspace }}/*.log
       - name: Setup python-${{ inputs.python }}
@@ -122,7 +123,8 @@ jobs:
           # gcc 13
           source /opt/rh/gcc-toolset-13/enable
           # install 26.1
-          bash /home/jenkins/mengfeil/intel-deep-learning-essentials-2026.1.0.197_offline.sh -a -s --eula accept
+          bash /home/jenkins/mengfeil/intel-deep-learning-essentials-2026.1.0.197_offline.sh -a -s --action remove
+          bash /home/jenkins/mengfeil/intel-deep-learning-essentials-2026.1.0.197_offline.sh -a -s --action install
           source ${{ github.workspace }}/torch-xpu-ops/.github/scripts/env.sh
           export ONEDNN_COMMIT='${{ inputs.onednn }}'
           ${{ github.workspace }}/torch-xpu-ops/.github/scripts/build.sh \
@@ -199,18 +201,6 @@ jobs:
             pip install triton_xpu-*.whl
             cp triton_xpu-*.whl ${{ github.workspace }}
           fi
-      - name: Torch Config
-        run: |
-          printenv
-          source ${{ github.workspace }}/torch-xpu-ops/.github/scripts/env.sh
-          python -c "import torch; print(torch.__config__.show())"
-          python -c "import torch; print(torch.__config__.parallel_info())"
-          python -c "import torch; print(torch.__config__.torch.xpu.device_count())"
-          python -c "import triton; print(triton.__version__)"
-          python -c "import torchvision; print(torchvision.__version__)"
-          python -c "import torchaudio; print(torchaudio.__version__)"
-          python pytorch/torch/utils/collect_env.py
-          pip list |grep -E 'torch|intel'
       - name: Upload Torch XPU Wheel
         if: ${{ success() }}
         uses: actions/upload-artifact@v4
