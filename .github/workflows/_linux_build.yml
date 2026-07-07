@@ -202,6 +202,7 @@ jobs:
       - name: Torch Config
         run: |
           printenv
+          source ${{ github.workspace }}/torch-xpu-ops/.github/scripts/env.sh
           python -c "import torch; print(torch.__config__.show())"
           python -c "import torch; print(torch.__config__.parallel_info())"
           python -c "import torch; print(torch.__config__.torch.xpu.device_count())"
