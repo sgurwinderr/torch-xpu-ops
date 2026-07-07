@@ -76,19 +76,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: torch-xpu-ops
-      - name: Snapshot open skipped issues at build start
-        run: |
-          touch known_issue_static.log issues_snapshot.log
-          bash torch-xpu-ops/.github/scripts/fetch_issues.sh static > known_issue_static.log
-          bash torch-xpu-ops/.github/scripts/fetch_issues.sh open > issues_snapshot.log
-      - name: Upload skipped issues snapshot
-        if: ${{ ! cancelled() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: Skipped-Issues-Snapshot-${{ github.event.pull_request.number || github.sha }}-linux-build-start
-          path: |
-            known_issue_static.log
-            issues_snapshot.log
       - name: Build Pytorch
         run: |
           export USE_XCCL=0
@@ -141,7 +128,7 @@ jobs:
           TORCHAUDIO_COMMIT_ID="$(cat .github/ci_commit_pins/audio.txt)"
           git clone --single-branch -b main https://github.com/pytorch/vision.git xpu-vision
           cd xpu-vision && git checkout ${TORCHVISION_COMMIT_ID}
-          python setup.py bdist_wheel 2>&1 |tee ${{ github.workspace }}/build_vision_${TRITON_COMMIT_ID}.log
+          python setup.py bdist_wheel 2>&1 |tee ${{ github.workspace }}/build_vision_${TORCHVISION_COMMIT_ID}.log
           if [ $(ls dist/ |grep -c "torchvision-.*.whl") -eq 0 ];then
             echo "Build torchvision got failed"
             exit 1
@@ -150,7 +137,7 @@ jobs:
           cp dist/*.whl ${{ github.workspace }}
           git clone --single-branch -b main https://github.com/pytorch/audio.git xpu-audio
           cd xpu-audio && git checkout ${TORCHAUDIO_COMMIT_ID}
-          python setup.py bdist_wheel 2>&1 |tee ${{ github.workspace }}/build_audio_${TRITON_COMMIT_ID}.log
+          python setup.py bdist_wheel 2>&1 |tee ${{ github.workspace }}/build_audio_${TORCHAUDIO_COMMIT_ID}.log
           if [ $(ls dist/ |grep -c "torchaudio-.*.whl") -eq 0 ];then
             echo "Build torchaudio got failed"
             exit 1
