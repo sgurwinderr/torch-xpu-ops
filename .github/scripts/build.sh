@@ -69,7 +69,7 @@ if [ -n "${ONEDNN_COMMIT:-}" ] && [ "${ONEDNN_COMMIT,,}" != "pinned" ]; then
 fi
 
 python -m pip install -r requirements.txt
-python -m pip install mkl-static==2026.0.0 mkl-include==2026.0.0
+python -m pip install mkl-static==2026.1.0 mkl-include==2026.1.0
 export USE_STATIC_MKL=1
 
 # Build
@@ -85,6 +85,7 @@ python -m pip install --force-reinstall tmp/torch*.whl
 
 # Verify
 cd ${WORKSPACE}
+source /opt/intel/oneapi/setvars.sh
 python ${WORKSPACE}/pytorch/torch/utils/collect_env.py
 python -c "import torch; print(torch.__config__.show())"
 python -c "import torch; print(torch.__config__.parallel_info())"
