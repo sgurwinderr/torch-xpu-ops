@@ -115,7 +115,7 @@ jobs:
           TORCHAUDIO_COMMIT_ID="$(cat .github/ci_commit_pins/audio.txt)"
           git clone --single-branch -b main https://github.com/pytorch/vision.git xpu-vision
           cd xpu-vision && git checkout ${TORCHVISION_COMMIT_ID}
-          python setup.py bdist_wheel 2>&1 |tee ${{ github.workspace }}/build_vision_${TRITON_COMMIT_ID}.log
+          python setup.py bdist_wheel 2>&1 |tee ${{ github.workspace }}/build_vision_${TORCHVISION_COMMIT_ID}.log
           if [ $(ls dist/ |grep -c "torchvision-.*.whl") -eq 0 ];then
             echo "Build torchvision got failed"
             exit 1
@@ -124,7 +124,7 @@ jobs:
           cp dist/*.whl ${{ github.workspace }}
           git clone --single-branch -b main https://github.com/pytorch/audio.git xpu-audio
           cd xpu-audio && git checkout ${TORCHAUDIO_COMMIT_ID}
-          python setup.py bdist_wheel 2>&1 |tee ${{ github.workspace }}/build_audio_${TRITON_COMMIT_ID}.log
+          python setup.py bdist_wheel 2>&1 |tee ${{ github.workspace }}/build_audio_${TORCHAUDIO_COMMIT_ID}.log
           if [ $(ls dist/ |grep -c "torchaudio-.*.whl") -eq 0 ];then
             echo "Build torchaudio got failed"
             exit 1
@@ -166,18 +166,6 @@ jobs:
             pip install triton_xpu-*.whl
             cp triton_xpu-*.whl ${{ github.workspace }}
           fi
-      - name: Torch Config
-        run: |
-          printenv
-          source ${{ github.workspace }}/torch-xpu-ops/.github/scripts/env.sh
-          python -c "import torch; print(torch.__config__.show())"
-          python -c "import torch; print(torch.__config__.parallel_info())"
-          python -c "import torch; print(torch.__config__.torch.xpu.device_count())"
-          python -c "import triton; print(triton.__version__)"
-          python -c "import torchvision; print(torchvision.__version__)"
-          python -c "import torchaudio; print(torchaudio.__version__)"
-          python pytorch/torch/utils/collect_env.py
-          pip list |grep -E 'torch|intel'
       - name: Upload Torch XPU Wheel
         if: ${{ success() }}
         uses: actions/upload-artifact@v4
