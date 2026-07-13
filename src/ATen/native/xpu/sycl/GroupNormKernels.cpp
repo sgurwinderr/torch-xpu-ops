@@ -434,7 +434,7 @@ struct GNFusedForwardSmallFunctor {
   static constexpr int DS = LANES_PER_GROUP * VEC_SIZE;
   static constexpr int GROUPS_PER_SG = SIMD / LANES_PER_GROUP;
 
-  void operator()(sycl::nd_item<1> item) const {
+  SYCL_REQD_SUB_GROUP_SIZE(SIMD) void operator()(sycl::nd_item<1> item) const {
     auto sg = item.get_sub_group();
     const int sg_lid = sg.get_local_linear_id();
     const index_t wg_id = item.get_group(0);
@@ -574,7 +574,7 @@ struct GNFusedForwardMediumFunctor {
   using vec_t = memory::aligned_vector<T, VEC_SIZE>;
   static_assert(VEC_SIZE == 4, "Tree reduction assumes VEC_SIZE == 4");
 
-  void operator()(sycl::nd_item<1> item) const {
+  SYCL_REQD_SUB_GROUP_SIZE(SIMD) void operator()(sycl::nd_item<1> item) const {
     auto sg = item.get_sub_group();
     const int sg_lid = sg.get_local_linear_id();
     const index_t wg_id = item.get_group(0);
@@ -720,7 +720,7 @@ template <typename T, typename T_ACC, int SIMD, int VEC_SIZE, typename index_t>
 struct GNFusedForwardFunctor : public __SYCL_KER_CONFIG_CONVENTION__ {
   using vec_t = memory::aligned_vector<T, VEC_SIZE>;
 
-  void operator()(sycl::nd_item<1> item) const {
+  SYCL_REQD_SUB_GROUP_SIZE(SIMD) void operator()(sycl::nd_item<1> item) const {
     static_assert(VEC_SIZE == 4, "Tree reduction assumes VEC_SIZE == 4");
     const index_t ng = item.get_group(0);
     const int lid = item.get_local_id(0);
